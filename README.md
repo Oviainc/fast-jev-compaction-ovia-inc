@@ -1,4 +1,28 @@
-> **Ovia Inc fork** — We maintain this fork of [tamaratran/fast-jev-compaction](https://github.com/tamaratran/fast-jev-compaction), a Claude Code plugin that replaces the compaction summary with Jev decisions: every tool call and result is scored in one fast request, stale ones are dropped or truncated, and everything kept stays verbatim. Context compaction is where agent quality is won or lost — this is directly our field. Upstream credit: the fast-jev-compaction authors. License: MIT (see LICENSE). The upstream project is documented below.
+# Ovia Inc — fast-jev-compaction (fork of tamaratran/fast-jev-compaction)
+
+> **Ovia Inc fork.** We maintain this fork of [tamaratran/fast-jev-compaction](https://github.com/tamaratran/fast-jev-compaction), a plugin and npm library that replaces the compaction summary with Jev decisions. OVIA additions are documentation only: this header (reference note, OVIA section, Story, French and Spanish editions). Upstream code and content are unchanged from the fork point, except where a later commit says so. All credit belongs to tamaratran and the upstream contributors. Licence: MIT (see LICENSE in this repository). This repository holds no image assets, so this header carries no picture rather than an invented one.
+
+## What this is
+
+When an agent's conversation grows past its context window, something has to give. The usual answer is a summary, and a summary is lossy: a file path, an exact error, a constraint or a command can vanish even when it matters later. fast-jev-compaction takes the other route. It never rewrites anything. Every tool call and its result are scored in one fast request to a Jev decision model, shown the whole conversation; stale calls are dropped or truncated, and everything kept stays verbatim and in order. The repository is both an npm package and a plugin that uses the package to replace the host agent's built-in compaction summary with the original messages, with a staged fitting process that shrinks the state sent for scoring before it ever drops content.
+
+## OVIA Inc Studio Lab
+
+OVIA is a studio and a lab that designs, builds and runs technology for anyone, in any domain: technology that answers, learns, creates, immerses, protects and lasts, all of it managed end to end.
+
+We hold this fork on the context engineering shelf, beside the other Jev decision model work in the collection (kev, laya and AnyJev are forks here too). Context compaction is where agent quality is won or lost: the decision about what an agent still knows after a long task is a decision about what it can still do. Scoring history with a small typed decision model, instead of summarising it with a large language model, is a distinct and testable position, and the verbatim guarantee makes its failures easy to see. The fit runs across our fields: context engineering first, then AI agents (long-running work that survives its own history), with the decision-model line as the shared thread.
+
+## Story
+
+The project starts from a distrust of summaries. A compaction summary is written by a model that does not know which details the future will need, so it guesses, and its guesses become the agent's memory. fast-jev-compaction refuses the guess: deletion is a safer operation than paraphrase, because what survives a deletion is still true, word for word. We forked tamaratran/fast-jev-compaction for the collection to study that position in working code, and because it puts our decision-model shelf to a concrete use. What we evaluate: the scoring quality on long real conversations, how the pinned and preserved windows behave at the edges, the staged state-fitting when the conversation is very large, and whether kept-verbatim context measurably beats a summary on follow-through tasks.
+
+## Français
+
+Nous maintenons ce fork de [tamaratran/fast-jev-compaction](https://github.com/tamaratran/fast-jev-compaction), un plugin et une bibliothèque npm qui remplacent le résumé de compactage par des décisions Jev: chaque appel d'outil et son résultat sont notés en une seule requête rapide par un modèle de décision, les éléments périmés sont retirés ou tronqués, et tout ce qui est conservé reste mot pour mot. Rien n'est jamais réécrit. Nos ajouts sont documentaires seulement; le code amont est inchangé depuis le point de fork. OVIA est un studio et un laboratoire qui conçoit, construit et exploite des technologies pour tous, dans tous les domaines. Nous le gardons sur l'étagère de l'ingénierie de contexte, là où se joue la qualité des agents sur les longues tâches. Licence: MIT; tout le crédit revient à tamaratran et aux contributeurs amont.
+
+## Español
+
+Mantenemos este fork de [tamaratran/fast-jev-compaction](https://github.com/tamaratran/fast-jev-compaction), un complemento y una biblioteca npm que reemplazan el resumen de compactación con decisiones Jev: cada llamada de herramienta y su resultado se puntúan en una sola solicitud rápida de un modelo de decisión, los elementos obsoletos se eliminan o se truncan, y todo lo que se conserva queda palabra por palabra. Nada se reescribe nunca. Nuestras adiciones son solo documentales; el código original no cambia desde el punto de fork. OVIA es un estudio y un laboratorio que diseña, construye y opera tecnología para cualquier persona, en cualquier ámbito. Lo conservamos en la estantería de ingeniería de contexto, donde se decide la calidad de los agentes en las tareas largas. Licencia: MIT; todo el crédito es de tamaratran y de los colaboradores originales.
 
 # fast-jev-compaction
 
